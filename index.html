@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA ATELIER — Modern Commerce Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Announcement Bar -->
+      <div class="announcement-bar">
+        <span>
+          Free express shipping over $150 · Use code
+          <button class="promo-copy-btn" data-promo="NOVA10" title="Copy promo code">NOVA10</button>
+          for 10% off
+        </span>
+      </div>
+
+      <!-- Sticky Header -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#/" class="brand">
+            <span class="brand-mark">N</span>
+            <span class="brand-text">NOVA<span class="brand-sub">ATELIER</span></span>
+          </a>
+
+          <nav class="main-nav" id="main-nav">
+            <a href="#/" class="nav-link" data-route="home">Home</a>
+            <a href="#/category" class="nav-link" data-route="category">Shop All</a>
+            <a href="#/category/audio" class="nav-link" data-route="category-audio">Audio</a>
+            <a href="#/category/wearables" class="nav-link" data-route="category-wearables">Wearables</a>
+            <a href="#/category/workspace" class="nav-link" data-route="category-workspace">Workspace</a>
+          </nav>
+
+          <div class="header-actions">
+            <button id="btn-inspector" class="inspector-pill" title="Open Nova Packages Live Inspector">
+              <span class="pulse-dot"></span>
+              <span>Nova Stack</span>
+              <span class="pill-count" id="watch-event-count">0</span>
+            </button>
+
+            <a href="#/checkout" class="icon-btn" title="Customer & Checkout">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </a>
+
+            <a href="#/cart" class="cart-btn" id="header-cart-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span>Cart</span>
+              <span class="cart-badge" id="header-cart-count">0</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Route View -->
+      <main id="view-root" class="main-content"></main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div>
+            <div class="brand footer-brand">
+              <span class="brand-mark">N</span>
+              <span class="brand-text">NOVA<span class="brand-sub">ATELIER</span></span>
+            </div>
+            <p class="footer-desc">
+              A complete e-commerce showcase powered by three zero-dependency Nova packages:
+              <strong>nova-deooratives</strong>, <strong>nova-state-watch</strong>, and <strong>nova-alert</strong>.
+            </p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="#/category">All Products</a></li>
+              <li><a href="#/category/audio">Audio &amp; Sound</a></li>
+              <li><a href="#/category/wearables">Wearables</a></li>
+              <li><a href="#/category/workspace">Desk &amp; Workspace</a></li>
+              <li><a href="#/category/home">Minimalist Home</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Account &amp; Orders</h4>
+            <ul>
+              <li><a href="#/cart">Shopping Cart</a></li>
+              <li><a href="#/checkout">Customer Details &amp; Checkout</a></li>
+              <li><a href="#/orders">Order History</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Nova Packages</h4>
+            <ul>
+              <li><a href="https://www.npmjs.com/package/nova-deooratives" target="_blank" rel="noreferrer">nova-deooratives v2.0.1</a></li>
+              <li><a href="https://www.npmjs.com/package/nova-state-watch" target="_blank" rel="noreferrer">nova-state-watch v1.0.3</a></li>
+              <li><a href="https://www.npmjs.com/package/nova-alert" target="_blank" rel="noreferrer">nova-alert v1.0.0</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="container footer-bottom">
+          <span>© 2026 Nova Atelier Showcase</span>
+          <span>Built with nova-deooratives · nova-state-watch · nova-alert</span>
+        </div>
+      </footer>
+
+      <!-- Live Nova Stack Inspector Drawer -->
+      <aside id="nova-inspector" class="inspector-drawer" aria-hidden="true">
+        <div class="inspector-header">
+          <div>
+            <h3>Nova Packages Live Inspector</h3>
+            <p>Real-time telemetry from all 3 npm packages</p>
+          </div>
+          <button id="close-inspector" class="icon-btn" aria-label="Close Inspector">✕</button>
+        </div>
+        <div class="inspector-body">
+          <div class="inspector-card">
+            <div class="inspector-card-head">
+              <span class="pkg-badge pkg-purple">nova-deooratives</span>
+              <span class="pkg-ver">MyLang.render()</span>
+            </div>
+            <p class="pkg-note">
+              Every product grid, category filter, cart table, spec list, and receipt in this app is rendered using HTML-tag logic (<code>&lt;for&gt;</code>, <code>&lt;if&gt;</code>, <code>&lt;else&gt;</code>, <code>&lt;switch&gt;</code>, <code>&lt;filter&gt;</code>, <code>&lt;let&gt;</code>).
+            </p>
+            <div class="inspector-stat-row" id="inspector-mylang-stats"></div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-head">
+              <span class="pkg-badge pkg-cyan">nova-state-watch</span>
+              <span class="pkg-ver">createWatch()</span>
+            </div>
+            <p class="pkg-note">
+              Batched Proxy state mutations (cart, filters, customer address, billing totals):
+            </p>
+            <div class="watch-log" id="inspector-watch-log">
+              <div class="watch-empty">Interact with the store to see batched state diffs…</div>
+            </div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-head">
+              <span class="pkg-badge pkg-green">nova-alert</span>
+              <span class="pkg-ver">fire · confirm · toast</span>
+            </div>
+            <p class="pkg-note">Test spring-animated alerts &amp; toasts directly:</p>
+            <div class="alert-demo-btns">
+              <button class="btn btn-sm btn-outline" data-demo-alert="toast">Toast</button>
+              <button class="btn btn-sm btn-outline" data-demo-alert="fire">Success Modal</button>
+              <button class="btn btn-sm btn-outline" data-demo-alert="confirm">Confirm Dialog</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div id="inspector-backdrop" class="inspector-backdrop"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

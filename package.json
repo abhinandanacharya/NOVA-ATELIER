@@ -1,0 +1,20 @@
+{
+  "name": "nova-commerce-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Complete e-commerce showcase using nova-deooratives, nova-alert, and nova-state-watch",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "nova-alert": "^1.0.0",
+    "nova-deooratives": "^2.0.1",
+    "nova-state-watch": "^1.0.3"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
