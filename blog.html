@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build From Scratch Blog — NOVA ATELIER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .blog-layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 36px;
+        padding: 40px 0 72px;
+        align-items: start;
+      }
+      .blog-toc {
+        position: sticky;
+        top: 90px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .blog-toc h4 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-dim);
+        margin-bottom: 12px;
+      }
+      .blog-toc ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .blog-toc a {
+        color: var(--text-muted);
+        transition: color 0.15s;
+      }
+      .blog-toc a:hover {
+        color: var(--cyan);
+      }
+      .blog-article {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 860px;
+      }
+      .blog-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .blog-article h1 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        line-height: 1.15;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin-bottom: 16px;
+      }
+      .blog-lead {
+        font-size: 16.5px;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .blog-article h2 {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 34px 0 12px;
+        color: var(--text);
+        scroll-margin-top: 90px;
+      }
+      .blog-article p, .blog-article li {
+        color: var(--text-muted);
+        font-size: 15px;
+        margin-bottom: 12px;
+      }
+      .blog-article ul {
+        padding-left: 20px;
+        margin-bottom: 16px;
+      }
+      .blog-article code:not(pre code) {
+        font-family: var(--mono);
+        font-size: 13px;
+        background: rgba(124, 108, 255, 0.14);
+        color: #c6bfff;
+        padding: 2px 6px;
+        border-radius: 5px;
+      }
+      .code-block {
+        position: relative;
+        background: #0a0b0f;
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        margin: 14px 0 22px;
+        overflow: hidden;
+      }
+      .code-block-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 14px;
+        background: rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid var(--border);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--text-dim);
+      }
+      .copy-code-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .copy-code-btn:hover {
+        color: var(--text);
+        border-color: var(--primary);
+      }
+      .code-block pre {
+        padding: 16px;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.55;
+        color: #e4e7f2;
+      }
+      .callout {
+        border-left: 3px solid var(--cyan);
+        background: rgba(62, 230, 216, 0.08);
+        padding: 14px 18px;
+        border-radius: 0 10px 10px 0;
+        margin: 18px 0;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+      @media (max-width: 900px) {
+        .blog-layout {
+          grid-template-columns: 1fr;
+        }
+        .blog-toc {
+          position: static;
+        }
+        .blog-article {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">
+          <span class="brand-mark">N</span>
+          <span class="brand-text">NOVA<span class="brand-sub">ATELIER</span></span>
+        </a>
+        <nav class="main-nav">
+          <a href="./index.html" class="nav-link">Storefront</a>
+          <a href="./index.html#/category" class="nav-link">Shop All</a>
+          <a href="./blog.html" class="nav-link active">Build Blog</a>
+        </nav>
+        <div class="header-actions">
+          <a href="./index.html" class="btn btn-primary btn-sm">Launch Live Store →</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="blog-layout">
+        <aside class="blog-toc">
+          <h4>Tutorial Contents</h4>
+          <ul>
+            <li><a href="#intro">Overview &amp; Stack</a></li>
+            <li><a href="#step-1">1. Initialize &amp; Install</a></li>
+            <li><a href="#step-2">2. App Shell (index.html)</a></li>
+            <li><a href="#step-3">3. Product Catalog</a></li>
+            <li><a href="#step-4">4. Reactive Store (nova-state-watch)</a></li>
+            <li><a href="#step-5">5. Templates (nova-deooratives)</a></li>
+            <li><a href="#step-6">6. Router &amp; nova-alert</a></li>
+            <li><a href="#step-7">7. Host on GitHub Pages</a></li>
+          </ul>
+        </aside>
+
+        <article class="blog-article">
+          <div class="blog-meta">
+            <span class="pkg-badge pkg-purple">nova-deooratives v2.0.1</span>
+            <span class="pkg-badge pkg-cyan">nova-state-watch v1.0.3</span>
+            <span class="pkg-badge pkg-green">nova-alert v1.0.0</span>
+          </div>
+
+          <h1>Building a Complete E-Commerce Storefront from Scratch with Nova Packages</h1>
+          <p class="blog-lead">
+            Learn how to build a full-featured e-commerce app—with Home, Category Filtering, Product Details, Cart, Customer Address Management, Checkout, and Order Receipts—without React or Vue, powered by three zero-dependency Nova packages.
+          </p>
+
+          <h2 id="intro">Why This Stack Works Together</h2>
+          <p>Instead of pulling in a 100 KB+ framework, each package handles one job cleanly:</p>
+          <ul>
+            <li><strong><code>nova-deooratives</code></strong> (<code>MyLang</code>) renders declarative HTML templates with <code>&lt;for&gt;</code>, <code>&lt;if&gt;</code>/<code>&lt;else&gt;</code>, and <code>&lt;switch&gt;</code> tags.</li>
+            <li><strong><code>nova-state-watch</code></strong> wraps plain JS state in a deep <code>Proxy</code> and batches multiple mutations into a single microtask notification.</li>
+            <li><strong><code>nova-alert</code></strong> provides spring-animated <code>toast()</code>, <code>confirm()</code>, and <code>fire()</code> dialogs.</li>
+          </ul>
+
+          <h2 id="step-1">Step 1: Initialize the Project &amp; Install Packages</h2>
+          <div class="code-block">
+            <div class="code-block-head">
+              <span>bash</span>
+              <button class="copy-code-btn">Copy</button>
+            </div>
+            <pre><code>mkdir nova-commerce-showcase &amp;&amp; cd nova-commerce-showcase
+npm init -y
+npm install nova-deooratives nova-state-watch nova-alert
+npm install -D vite</code></pre>
+          </div>
+
+          <h2 id="step-2">Step 2: Create the App Shell (<code>index.html</code>)</h2>
+          <p>
+            Set up a sticky header, navigation links (<code>#/</code>, <code>#/category</code>, <code>#/cart</code>, <code>#/checkout</code>), and a <code>&lt;main id="view-root"&gt;&lt;/main&gt;</code> mount target where <code>MyLang.render()</code> mounts each route.
+          </p>
+
+          <h2 id="step-3">Step 3: Define the Product Catalog (<code>src/data/products.js</code>)</h2>
+          <p>
+            Export <code>CATEGORIES</code>, <code>PRODUCTS</code>, and <code>PROMO_CODES</code> (<code>NOVA10</code>, <code>SAVE25</code>, <code>FREESHIP</code>). Each product includes pricing, stock count, color variants, and a <code>specs</code> object iterated via <code>&lt;for in="product.specs" as="key"&gt;</code>.
+          </p>
+
+          <h2 id="step-4">Step 4: Build the Reactive Store with <code>nova-state-watch</code></h2>
+          <p>
+            Wrap your application state with <code>createWatch()</code>. Mutate <code>state.cart</code>, <code>state.filters</code>, <code>state.customer</code>, and <code>state.addresses</code> like normal JS objects. Use <code>pause()</code> / <code>resume()</code> inside <code>recalculateBilling()</code> so derived billing updates never trigger an infinite watcher loop.
+          </p>
+          <div class="code-block">
+            <div class="code-block-head">
+              <span>src/state/store.js</span>
+              <button class="copy-code-btn">Copy</button>
+            </div>
+            <pre><code>import NovaWatch from 'nova-state-watch';
+
+const { createWatch } = NovaWatch;
+export const storeWatcher = createWatch(initialState);
+export const state = storeWatcher.proxy;
+
+storeWatcher.watch((changes) => {
+  const relevant = changes.filter((c) => !c.path.startsWith('billing.'));
+  if (relevant.length > 0) {
+    recalculateBilling();
+    localStorage.setItem('nova_atelier_state_v1', JSON.stringify(state));
+  }
+});</code></pre>
+          </div>
+
+          <h2 id="step-5">Step 5: Write Declarative Templates with <code>nova-deooratives</code></h2>
+          <p>
+            Author your product grids, cart rows, and checkout payment switchers using custom HTML tags. Notice that <code>&lt;else&gt;</code> is nested inside <code>&lt;if&gt;</code>:
+          </p>
+          <div class="code-block">
+            <div class="code-block-head">
+              <span>src/templates/views.js</span>
+              <button class="copy-code-btn">Copy</button>
+            </div>
+            <pre><code>&lt;if cond="len(filteredProducts) === 0"&gt;
+  &lt;div class="empty-state"&gt;No products match your filters.&lt;/div&gt;
+&lt;else&gt;
+  &lt;div class="product-grid"&gt;
+    &lt;for of="filteredProducts" as="p"&gt;
+      &lt;article class="product-card"&gt;
+        &lt;h3&gt;{{ p.name }}&lt;/h3&gt;
+        &lt;button data-action="add-to-cart" data-id="{{ p.id }}"&gt;Add to Cart&lt;/button&gt;
+      &lt;/article&gt;
+    &lt;/for&gt;
+  &lt;/div&gt;
+&lt;/else&gt;
+&lt;/if&gt;</code></pre>
+          </div>
+
+          <div class="callout">
+            <strong>Security Note:</strong> <code>nova-deooratives</code> evaluates expressions in an isolated scope with a strict allowlist (blocking <code>window</code>, <code>document</code>, <code>eval</code>, and <code>fetch</code>) and writes interpolations as safe DOM text nodes.
+          </div>
+
+          <h2 id="step-6">Step 6: Wire Routing, Events &amp; <code>nova-alert</code></h2>
+          <p>
+            Attach delegated <code>click</code>, <code>input</code>, <code>change</code>, and <code>submit</code> listeners to <code>#view-root</code> so re-renders never detach handlers, and trigger <code>NovaAlert.toast()</code>, <code>NovaAlert.confirm()</code>, and <code>NovaAlert.fire()</code> for user feedback:
+          </p>
+          <div class="code-block">
+            <div class="code-block-head">
+              <span>src/main.js</span>
+              <button class="copy-code-btn">Copy</button>
+            </div>
+            <pre><code>import 'nova-alert/dist/nova-alert.css';
+import NovaAlert from 'nova-alert';
+import MyLang from 'nova-deooratives';
+
+// Toast on add-to-cart
+NovaAlert.toast({ type: 'success', title: 'Added to cart', text: product.name });
+
+// Confirm before clearing cart
+const ok = await NovaAlert.confirm({
+  type: 'warning',
+  title: 'Clear shopping cart?',
+  confirmLabel: 'Clear All',
+  cancelLabel: 'Cancel'
+});</code></pre>
+          </div>
+
+          <h2 id="step-7">Step 7: Host on GitHub Pages</h2>
+          <p>
+            With <code>base: './'</code> in <code>vite.config.js</code> and the included <code>.github/workflows/deploy.yml</code> workflow, pushing to <code>main</code> automatically builds <code>dist/</code> (both <code>index.html</code> and <code>blog.html</code>) and publishes them to GitHub Pages.
+          </p>
+          <p style="margin-top: 24px;">
+            <a href="./index.html" class="btn btn-primary">← Back to Live Storefront</a>
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <script type="module" src="/src/blog.js"></script>
+  </body>
+</html>

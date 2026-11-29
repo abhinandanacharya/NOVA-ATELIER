@@ -224,6 +224,23 @@ npm run build
 npm run preview
 ```
 
+---
+
+## 🌐 Hosting on GitHub Pages (Storefront + Blog)
+
+This repository is pre-configured to deploy **both** the live storefront (`index.html`) and the styled tutorial blog (`blog.html`) to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) and [`vite.config.js`](vite.config.js) (`base: './'`).
+
+1. Push your `main` branch to GitHub:
+   ```bash
+   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git push -u origin main
+   ```
+2. On GitHub, go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. GitHub Actions will automatically build `dist/` and publish:
+   - Storefront: `https://<your-username>.github.io/<your-repo>/`
+   - Build Blog: `https://<your-username>.github.io/<your-repo>/blog.html`
+
 ### Demo Promo Codes
 Try these in the Cart page (`#/cart`):
 - `NOVA10` — 10% off your order
